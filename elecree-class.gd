@@ -195,6 +195,8 @@ func get_element() -> int:
 	return Creatures.data[species]["element"]
 
 func attack(target: Elecree, attack: String, from_opponent: bool = false) -> Array:
+	if target == self:
+		from_opponent = !from_opponent
 	var can_attack: bool = true
 	if status == StatusEffect.Paralyzed:
 		can_attack = randf() < .6

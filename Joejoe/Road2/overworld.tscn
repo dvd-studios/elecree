@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=2]
+[gd_scene load_steps=29 format=2]
 
 [ext_resource path="res://elecreetileset.tres" type="TileSet" id=1]
 [ext_resource path="res://OverSprites/sheet_ice.png" type="Texture" id=2]
@@ -150,8 +150,8 @@ script = ExtResource( 12 )
 a = 6
 b = 18
 
-[sub_resource type="RectangleShape2D" id=10]
-extents = Vector2( 2.125, 37.3125 )
+[sub_resource type="RectangleShape2D" id=15]
+extents = Vector2( 35.5, 13 )
 
 [sub_resource type="RectangleShape2D" id=13]
 extents = Vector2( 9, 17 )
@@ -163,6 +163,9 @@ extents = Vector2( 8, 34 )
 script = ExtResource( 12 )
 a = 7
 b = 18
+
+[sub_resource type="RectangleShape2D" id=10]
+extents = Vector2( 2.125, 37.3125 )
 
 [node name="overworld" type="Node2D"]
 
@@ -236,8 +239,8 @@ frame = 9
 position = Vector2( -1337, -351 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kid Joey/Area2D"]
-position = Vector2( 1285, 361 )
-shape = SubResource( 10 )
+position = Vector2( 1290.5, 354 )
+shape = SubResource( 15 )
 
 [node name="NPC" type="Area2D" parent="Kid Joey"]
 position = Vector2( -1234, -185 )

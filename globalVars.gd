@@ -137,7 +137,7 @@ func start_wild_battle(creature: Elecree, lastPos: Vector2, lastLoc: String):
 	wild = true
 	opponent_creatures = [creature, null, null, null, null, null, null]
 
-func start_battler_battle(creatures: Array, lastPos: Vector2, lastLoc: String, win_flag: String, battler_name: String, prize_credits: int):
+func start_battler_battle(creatures: Array, lastPos: Vector2, lastLoc: String, win_flag: String, battler_name: String, prize_credits: int, gimmick: int = 0):
 	cutscenePlaying = true
 	last_pos = lastPos
 	last_loc = lastLoc
@@ -145,7 +145,7 @@ func start_battler_battle(creatures: Array, lastPos: Vector2, lastLoc: String, w
 	self.battler_name = battler_name
 	self.prize_credits = prize_credits
 	opponent_creatures = creatures
-	if devMode:
+	if gimmick == 1 || devMode:
 		GIMMICKS.gate_number = 1
 		get_tree().change_scene("res://Joejoe/GladridgeCity/gatebattle.tscn")
 	else:

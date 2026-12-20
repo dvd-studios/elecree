@@ -85,6 +85,11 @@ _global_script_classes=[ {
 "path": "res://check_creature.gd"
 }, {
 "base": "Node2D",
+"class": "ControlsScreen",
+"language": "GDScript",
+"path": "res://controls.gd"
+}, {
+"base": "Node2D",
 "class": "CreatureDetails",
 "language": "GDScript",
 "path": "res://creature_details.gd"
@@ -310,6 +315,7 @@ _global_script_class_icons={
 "CharMove": "",
 "CharSelector": "",
 "CheckCreature": "",
+"ControlsScreen": "",
 "CreatureDetails": "",
 "CreatureDetailsBattle": "",
 "CreatureDetailsBox": "",
@@ -362,7 +368,6 @@ config/icon="res://elecree_e.png"
 
 [autoload]
 
-Global="*res://Global.tscn"
 GLOBAL_VARS="*res://globalVars.gd"
 TEXTBOX="*res://textbox.tscn"
 TextboxScript="*res://textbox_script.gd"
