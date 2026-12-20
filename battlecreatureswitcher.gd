@@ -63,8 +63,9 @@ func _process(delta):
 #			get_parent().lock = 0
 	
 		elif Input.is_action_just_pressed("ui_cancel"): # elif to avoid conflicts between accept and cancel
-			self.visible = false
-			get_parent().lock = 1
+			if get_parent().get_node("PlayerElecree").data.currenthp > 0:
+				self.visible = false
+				get_parent().lock = 1
 	
 	get_node("VBoxContainer/Label" ).add_color_override("font_color", select_color if select == 1 else default_color)
 	get_node("VBoxContainer/Label2").add_color_override("font_color", select_color if select == 2 else default_color)
@@ -80,6 +81,8 @@ func switch_creature():
 			visible = false
 			get_node("TileMap").visible = false
 			get_node("CreatureDetails").visible = false
+			get_parent().get_node("Attack Selector").select = 1
+			get_parent().get_node("Attack Selector").page = 0
 			yield(get_parent().get_node("PlayerElecree").switch_creature(select - 1), "completed")
 			get_parent().lock = 0
 

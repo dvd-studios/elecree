@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=2]
+[gd_scene load_steps=20 format=2]
 
 [ext_resource path="res://elecreetileset.tres" type="TileSet" id=1]
 [ext_resource path="res://OverSprites/sheet_fire.png" type="Texture" id=2]
@@ -145,6 +145,9 @@ extents = Vector2( 24, 8 )
 [sub_resource type="RectangleShape2D" id=11]
 extents = Vector2( 9.5, 9.5 )
 
+[sub_resource type="RectangleShape2D" id=12]
+extents = Vector2( 14, 14.5 )
+
 [node name="gate_entry" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -201,3 +204,12 @@ texts = [ "Ring... Ring...", "Pete: So, you made it to the first gate!", "Pete: 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPC"]
 position = Vector2( 136.5, 119.5 )
 shape = SubResource( 11 )
+
+[node name="Gate Entrance" type="Area2D" parent="."]
+script = ExtResource( 6 )
+destination = "Joejoe/GladridgeCity/gate_interior"
+coord = Vector2( 40, 208 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Entrance"]
+position = Vector2( 160, 16.5 )
+shape = SubResource( 12 )
