@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=2]
+[gd_scene load_steps=26 format=2]
 
 [ext_resource path="res://charmove.gd" type="Script" id=1]
 [ext_resource path="res://getTileType.gd" type="Script" id=2]
@@ -7,6 +7,10 @@
 [ext_resource path="res://new-collision-shape.tres" type="Shape2D" id=5]
 [ext_resource path="res://elecreetileset.tres" type="TileSet" id=6]
 [ext_resource path="res://warp.gd" type="Script" id=7]
+[ext_resource path="res://battler.gd" type="Script" id=8]
+[ext_resource path="res://npc_generic.gd" type="Script" id=9]
+[ext_resource path="res://situple.gd" type="Script" id=10]
+[ext_resource path="res://OverSprites/sheet_gate1_battler.png" type="Texture" id=11]
 
 [sub_resource type="Animation" id=1]
 resource_name = "idle_e"
@@ -139,6 +143,27 @@ tracks/0/keys = {
 [sub_resource type="RectangleShape2D" id=9]
 extents = Vector2( 24, 9 )
 
+[sub_resource type="Resource" id=12]
+script = ExtResource( 10 )
+a = 8
+b = 7
+
+[sub_resource type="Resource" id=13]
+script = ExtResource( 10 )
+a = 8
+b = 7
+
+[sub_resource type="RectangleShape2D" id=14]
+extents = Vector2( 6.25, 38.5 )
+
+[sub_resource type="RectangleShape2D" id=15]
+extents = Vector2( 9, 17 )
+
+[sub_resource type="Resource" id=16]
+script = ExtResource( 10 )
+a = 9
+b = 25
+
 [node name="gate_interior" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -185,3 +210,84 @@ coord = Vector2( 160, 48 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Warp"]
 position = Vector2( 40, 234 )
 shape = SubResource( 9 )
+
+[node name="Gate Battler Coulomb" type="StaticBody2D" parent="."]
+position = Vector2( 139, 24 )
+script = ExtResource( 8 )
+flavor_text = "Gate Battler Coulomb: Ready to get shocked?"
+team = [ SubResource( 12 ), SubResource( 13 ) ]
+battler_name = "Gate Battler Coulomb"
+prize_money = 25
+win_flag = "gladridge_gate:battler:battler_coulomb"
+gimmick = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Coulomb"]
+position = Vector2( 0, -1 )
+shape = ExtResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="Gate Battler Coulomb"]
+texture = ExtResource( 11 )
+hframes = 3
+vframes = 4
+
+[node name="Area2D" type="Area2D" parent="Gate Battler Coulomb"]
+position = Vector2( -1337, -351 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Coulomb/Area2D"]
+position = Vector2( 1336, 406.5 )
+shape = SubResource( 14 )
+
+[node name="NPC" type="Area2D" parent="Gate Battler Coulomb"]
+position = Vector2( -1234, -185 )
+script = ExtResource( 9 )
+npc_name = "kid_joey"
+texts = [ "Kid Joey: Come on, I leveled it up for nothing?" ]
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Coulomb/NPC"]
+position = Vector2( 1234, 184 )
+shape = SubResource( 15 )
+
+[node name="Gate Battler Tesla" type="StaticBody2D" parent="."]
+position = Vector2( 281, 23 )
+script = ExtResource( 8 )
+flavor_text = "Gate Battler Tesla: You just gotta strike in phase!"
+team = [ SubResource( 16 ) ]
+battler_name = "Gate Battler Tesla"
+prize_money = 35
+win_flag = "gladridge_gate:battler:battler_tesla"
+gimmick = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Tesla"]
+position = Vector2( 0, -1 )
+shape = ExtResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="Gate Battler Tesla"]
+texture = ExtResource( 11 )
+hframes = 3
+vframes = 4
+
+[node name="Area2D" type="Area2D" parent="Gate Battler Tesla"]
+position = Vector2( -1337, -351 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Tesla/Area2D"]
+position = Vector2( 1336, 406.5 )
+shape = SubResource( 14 )
+
+[node name="NPC" type="Area2D" parent="Gate Battler Tesla"]
+position = Vector2( -1234, -185 )
+script = ExtResource( 9 )
+npc_name = "kid_joey"
+texts = [ "Kid Joey: Come on, I leveled it up for nothing?" ]
+active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Tesla/NPC"]
+position = Vector2( 1234, 184 )
+shape = SubResource( 15 )
+
+[connection signal="body_entered" from="Gate Battler Coulomb/Area2D" to="Gate Battler Coulomb" method="_on_Area2D_body_entered"]
+[connection signal="body_entered" from="Gate Battler Coulomb/Area2D" to="Gate Battler Coulomb/Area2D" method="_on_Area2D_body_entered"]
+[connection signal="body_exited" from="Gate Battler Coulomb/Area2D" to="Gate Battler Coulomb/Area2D" method="_on_Area2D_body_exited"]
+[connection signal="body_entered" from="Gate Battler Tesla/Area2D" to="Gate Battler Tesla" method="_on_Area2D_body_entered"]
+[connection signal="body_entered" from="Gate Battler Tesla/Area2D" to="Gate Battler Tesla/Area2D" method="_on_Area2D_body_entered"]
+[connection signal="body_exited" from="Gate Battler Tesla/Area2D" to="Gate Battler Tesla/Area2D" method="_on_Area2D_body_exited"]

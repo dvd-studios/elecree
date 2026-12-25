@@ -6,6 +6,7 @@ export var team: Array
 export var battler_name: String
 export var prize_money: int
 export var win_flag: String
+export var gimmick: int = 0
 
 signal z_press()
 
@@ -33,5 +34,6 @@ func _on_Area2D_body_entered(body: Node):
 			get_tree().current_scene.filename,
 			win_flag,
 			battler_name,
-			prize_money
+			prize_money,
+			gimmick
 		)
