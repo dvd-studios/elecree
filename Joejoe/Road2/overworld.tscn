@@ -147,8 +147,8 @@ extents = Vector2( 8, 23.5 )
 
 [sub_resource type="Resource" id=12]
 script = ExtResource( 12 )
-a = 6
-b = 18
+a = 8
+b = 7
 
 [sub_resource type="RectangleShape2D" id=15]
 extents = Vector2( 35.5, 13 )
