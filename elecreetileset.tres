@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=341 format=2]
+[gd_resource type="TileSet" load_steps=342 format=2]
 
 [ext_resource path="res://Tilemaps/tilemap.png" type="Texture" id=1]
 [ext_resource path="res://Tilemaps/grasstile.png" type="Texture" id=2]
@@ -15,7 +15,7 @@
 [ext_resource path="res://Tilemaps/uibase.png" type="Texture" id=13]
 [ext_resource path="res://Tilemaps/sign.png" type="Texture" id=14]
 [ext_resource path="res://Tilemaps/bg.png" type="Texture" id=15]
-[ext_resource path="res://empty_badge.png" type="Texture" id=16]
+[ext_resource path="res://Tilemaps/empty_badge.png" type="Texture" id=16]
 [ext_resource path="res://Tilemaps/edevice.png" type="Texture" id=17]
 [ext_resource path="res://Tilemaps/grasspath.png" type="Texture" id=18]
 [ext_resource path="res://Tilemaps/sandtile.png" type="Texture" id=19]
@@ -33,6 +33,7 @@
 [ext_resource path="res://Tilemaps/gladrige_gate_backwall.png" type="Texture" id=31]
 [ext_resource path="res://Tilemaps/uibase-gate1.png" type="Texture" id=32]
 [ext_resource path="res://Tilemaps/gate1clubtiles.png" type="Texture" id=33]
+[ext_resource path="res://Tilemaps/arcmedal.png" type="Texture" id=34]
 
 [sub_resource type="ConvexPolygonShape2D" id=2]
 points = PoolVector2Array( 0, 0, 16, 0, 16, 16, 0, 16 )
@@ -7541,3 +7542,17 @@ points = PoolVector2Array( 16, 16, 0, 16, 0, 0, 16, 0 )
 "shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
 } ]
 317/z_index = 0
+318/name = "arcmedal.png 318"
+318/texture = ExtResource( 34 )
+318/tex_offset = Vector2( 0, 0 )
+318/modulate = Color( 1, 1, 1, 1 )
+318/region = Rect2( 0, 0, 16, 16 )
+318/tile_mode = 0
+318/occluder_offset = Vector2( 0, 0 )
+318/navigation_offset = Vector2( 0, 0 )
+318/shape_offset = Vector2( 0, 0 )
+318/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+318/shape_one_way = false
+318/shape_one_way_margin = 0.0
+318/shapes = [  ]
+318/z_index = 0

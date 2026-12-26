@@ -194,9 +194,9 @@ func get_stamina(attack: String) -> int:
 func get_element() -> int:
 	return Creatures.data[species]["element"]
 
-func attack(target: Elecree, attack: String, from_opponent: bool = false) -> Array:
+func attack(target: Elecree, attack: String, from_opponent: bool = false, targeting_player: bool = false) -> Array:
 	if target == self:
-		from_opponent = !from_opponent
+		targeting_player = !from_opponent
 	var can_attack: bool = true
 	if status == StatusEffect.Paralyzed:
 		can_attack = randf() < .6
@@ -211,7 +211,7 @@ func attack(target: Elecree, attack: String, from_opponent: bool = false) -> Arr
 				else:
 					target.floatsp /= 1.3
 					target.spmod -= 1
-					array_to_return.push_back(("" if from_opponent else "The opposing ") + target.get_name() + "'s speed down!")
+					array_to_return.push_back(("" if targeting_player else "The opposing ") + target.get_name() + "'s speed down!")
 			"Flare":
 				array_to_return.push_back(damage(target, 30, 1))
 				array_to_return.push_back("")
@@ -224,14 +224,14 @@ func attack(target: Elecree, attack: String, from_opponent: bool = false) -> Arr
 				else:
 					target.floatat /= 1.3
 					target.atmod -= 1
-					array_to_return.push_back(("" if from_opponent else "The opposing ") + target.get_name() + "'s attack down!")
+					array_to_return.push_back(("" if targeting_player else "The opposing ") + target.get_name() + "'s attack down!")
 			"Leer":
 				if target.dfmod <= -6:
 					array_to_return.push_back("But it failed!")
 				else:
 					target.floatdf /= 1.3
 					target.dfmod -= 1
-					array_to_return.push_back(("" if from_opponent else "The opposing ") + target.get_name() + "'s defense down!")
+					array_to_return.push_back(("" if targeting_player else "The opposing ") + target.get_name() + "'s defense down!")
 			"Peck":
 				array_to_return.push_back(damage(target, 25, 5))
 				array_to_return.push_back("")
@@ -239,7 +239,7 @@ func attack(target: Elecree, attack: String, from_opponent: bool = false) -> Arr
 				var status_before: int = target.status
 				target.change_status(StatusEffect.Paralyzed)
 				if target.status == StatusEffect.Paralyzed && target.status != status_before:
-					array_to_return.push_back(("" if from_opponent else "The opposing ") + target.get_name() + " is now paralyzed!")
+					array_to_return.push_back(("" if targeting_player else "The opposing ") + target.get_name() + " is now paralyzed!")
 				else:
 					array_to_return.push_back("But it failed!")
 			"Pyrobatics":
@@ -267,7 +267,7 @@ func attack(target: Elecree, attack: String, from_opponent: bool = false) -> Arr
 				array_to_return.push_back("")
 	else:
 		if status == StatusEffect.Paralyzed:
-			array_to_return.push_back("But " + ("" if from_opponent else "the opposing ") + get_name() + " is paralyzed!")
+			array_to_return.push_back("But " + ("the opposing " if from_opponent else "") + get_name() + " is paralyzed!")
 	return array_to_return
 
 func defend():

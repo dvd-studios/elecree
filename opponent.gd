@@ -129,6 +129,7 @@ func _process(delta: float):
 		if ElecreeStatic.get_alive_creatures(party) != 0:
 			yield(get_parent().display_text([data.get_name() + " was sent out!"]), "completed")
 			data = party[ElecreeStatic.select_next_alive_creature(party)]
+			get_parent().creatures_that_will_gain_exp.push_back(get_parent().get_node("PlayerElecree").data)
 			if GIMMICKS.gate_number == 1:
 				GIMMICKS.alternator_targets[1] = data
 			get_parent().refresh_creatures()

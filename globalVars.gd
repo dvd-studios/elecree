@@ -84,6 +84,7 @@ func deserialize_save():
 		var creature: Elecree = Elecree.new(0,0,0,0,0,0,0)
 		TEAM.creature_box.push_back(creature)
 		creature.deserialize(elc)
+	BATTLER_CARD.get_node("CanvasLayer/Label").refresh()
 
 func serialize_save() -> Dictionary:
 	var output: Dictionary = {}
