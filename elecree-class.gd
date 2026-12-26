@@ -194,7 +194,8 @@ func get_stamina(attack: String) -> int:
 func get_element() -> int:
 	return Creatures.data[species]["element"]
 
-func attack(target: Elecree, attack: String, from_opponent: bool = false, targeting_player: bool = false) -> Array:
+func attack(target: Elecree, attack: String, from_opponent: bool = false) -> Array:
+	var targeting_player: bool = from_opponent
 	if target == self:
 		targeting_player = !from_opponent
 	var can_attack: bool = true
