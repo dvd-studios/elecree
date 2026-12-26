@@ -19,25 +19,31 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	godot_3_is_stupid_and_does_not_know_how_to_override_process()
+		
+
+func godot_3_is_stupid_and_does_not_know_how_to_override_process():
 	if active && Input.is_action_just_pressed("ui_accept"):
 		print(interact_number)
 		if GLOBAL_VARS.closestInteractable == npc_name:
-			if interact_number == 0 && !GLOBAL_VARS.cutscenePlaying:
-				GLOBAL_VARS.cutscenePlaying = true
-				TEXTBOX.show_text(texts[0])
-				interact_number += 1
+			print("Cutscene Playing: " + str(GLOBAL_VARS.cutscenePlaying))
+			if interact_number == 0:
+				if !GLOBAL_VARS.cutscenePlaying:
+				#print("alpha")
+					GLOBAL_VARS.cutscenePlaying = true
+					TEXTBOX.show_text(texts[0])
+					interact_number += 1
 			elif interact_number < max_interact:
+				#print("beta")
 				TEXTBOX.show_text(texts[interact_number])
 				interact_number += 1
 			else:
+				#print("gamma")
 				TEXTBOX.hide_text()
 				GLOBAL_VARS.cutscenePlaying = false
 				interact_number = 0
 	if Input.is_action_just_pressed("ui_cancel"):
 		print("Closest Interactable:" + GLOBAL_VARS.closestInteractable)
-		
-
-
 
 func _on_NPC_body_entered(body):
 	print(body)

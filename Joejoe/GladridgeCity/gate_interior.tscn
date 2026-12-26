@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=2]
+[gd_scene load_steps=32 format=2]
 
 [ext_resource path="res://charmove.gd" type="Script" id=1]
 [ext_resource path="res://getTileType.gd" type="Script" id=2]
@@ -11,6 +11,8 @@
 [ext_resource path="res://npc_generic.gd" type="Script" id=9]
 [ext_resource path="res://situple.gd" type="Script" id=10]
 [ext_resource path="res://OverSprites/sheet_gate1_battler.png" type="Texture" id=11]
+[ext_resource path="res://gatekeeper.gd" type="Script" id=12]
+[ext_resource path="res://OverSprites/sheet_voma.png" type="Texture" id=13]
 
 [sub_resource type="Animation" id=1]
 resource_name = "idle_e"
@@ -164,6 +166,22 @@ script = ExtResource( 10 )
 a = 9
 b = 25
 
+[sub_resource type="Resource" id=19]
+script = ExtResource( 10 )
+a = 9
+b = 7
+
+[sub_resource type="Resource" id=20]
+script = ExtResource( 10 )
+a = 10
+b = 25
+
+[sub_resource type="RectangleShape2D" id=17]
+extents = Vector2( 8, 14.5 )
+
+[sub_resource type="RectangleShape2D" id=18]
+extents = Vector2( 10, 15.5 )
+
 [node name="gate_interior" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -240,8 +258,8 @@ shape = SubResource( 14 )
 [node name="NPC" type="Area2D" parent="Gate Battler Coulomb"]
 position = Vector2( -1234, -185 )
 script = ExtResource( 9 )
-npc_name = "kid_joey"
-texts = [ "Kid Joey: Come on, I leveled it up for nothing?" ]
+npc_name = "gate_battler_coulomb"
+texts = [ "Gate Battler Coulomb: Dang it, I shorted out!" ]
 active = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Coulomb/NPC"]
@@ -277,13 +295,42 @@ shape = SubResource( 14 )
 [node name="NPC" type="Area2D" parent="Gate Battler Tesla"]
 position = Vector2( -1234, -185 )
 script = ExtResource( 9 )
-npc_name = "kid_joey"
-texts = [ "Kid Joey: Come on, I leveled it up for nothing?" ]
+npc_name = "gate_battler_tesla"
+texts = [ "Gate Battler Tesla: But can you beat our Gatekeeper?" ]
 active = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Gate Battler Tesla/NPC"]
 position = Vector2( 1234, 184 )
 shape = SubResource( 15 )
+
+[node name="Gatekeeper" type="Area2D" parent="."]
+position = Vector2( 448, -68 )
+script = ExtResource( 12 )
+npc_name = "voma"
+texts = [ "Voma: Hey there, isn't this place lit?", "Voma: Name's Voma. Gatekeeper of Gladridge City.", "Voma: What's that? You're here for a medallion?", "Voma: And you're from?", "Voma: Rebirth Town, huh?", "Voma: Attention, Gladridge Electroclub!", "Voma: We got a battle up here!", "Voma: The challenger, coming from Rebirth Town: {playername}!", "Voma: Battling against your Gladridge City Gatekeeper: Voma!!!" ]
+win_flag = "gladridge_gate:gatekeeper:voma"
+battler_name = "Rockstar Voma"
+prize_money = 110
+team = [ SubResource( 19 ), SubResource( 20 ) ]
+gimmick = 1
+medallion_flag = "medallion:arc_medallion"
+post_battle_flavor_text = [ "Voma: Aaaaand we have a winner!", "Voma: Give it up for {playername}, winner of the Arc Medallion!", "You got the Arc Medallion!" ]
+post_medallion_flavor_text = [ "Voma: So, you're wondering where to go next?", "Voma: Well, the closest Gate to here is in New Life City, run by my friend, Conifer.", "Voma: Buuuut, New Life is on the mainland, and the ferry that way's havin' issues right now.", "Voma: But hey, Joejoe's pretty big too, maybe you should explore it a bit more!" ]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Gatekeeper"]
+
+[node name="Sprite" type="Sprite" parent="Gatekeeper/StaticBody2D"]
+texture = ExtResource( 13 )
+hframes = 3
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gatekeeper/StaticBody2D"]
+position = Vector2( 0, -0.5 )
+shape = SubResource( 17 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gatekeeper"]
+position = Vector2( 0, -0.5 )
+shape = SubResource( 18 )
 
 [connection signal="body_entered" from="Gate Battler Coulomb/Area2D" to="Gate Battler Coulomb" method="_on_Area2D_body_entered"]
 [connection signal="body_entered" from="Gate Battler Coulomb/Area2D" to="Gate Battler Coulomb/Area2D" method="_on_Area2D_body_entered"]
