@@ -33,7 +33,7 @@ func _process(delta: float):
 		color_labels()
 
 func color_labels():
-	get_node("CanvasLayer/Dracospark").add_color_override("font_color", Color(1, 1, 1))
+	get_node("CanvasLayer/Sparaco").add_color_override("font_color", Color(1, 1, 1))
 	get_node("CanvasLayer/Mizukoi").add_color_override("font_color", Color(1, 1, 1))
 	get_node("CanvasLayer/Watty").add_color_override("font_color", Color(1, 1, 1))
 	get_node("CanvasLayer/Earthle").add_color_override("font_color", Color(1, 1, 1))
@@ -41,7 +41,7 @@ func color_labels():
 	var rowcol: int = 3 * row + column
 	match rowcol:
 		0:
-			get_node("CanvasLayer/Dracospark").add_color_override("font_color", Color8(0x55, 0xe1, 0xff))
+			get_node("CanvasLayer/Sparaco").add_color_override("font_color", Color8(0x55, 0xe1, 0xff))
 		1:
 			get_node("CanvasLayer/Watty").add_color_override("font_color", Color8(0x55, 0xe1, 0xff))
 		2:

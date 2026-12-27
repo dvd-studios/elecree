@@ -114,7 +114,7 @@ func advance():
 				15
 			)
 		100:
-			TEXTBOX.show_text(friend_name + ": If this is what a regular battle feels like, I can't IMAGINE what a Gate Battle feels like!")
+			TEXTBOX.show_text(friend_name + ": And this is just a regular battle! A Gate Battle would be so amazing!")
 		101:
 			TEXTBOX.show_text("Pete: Oh yeah, the Gates. As you know, Nio has ten Gates spread around the region.")
 		102:

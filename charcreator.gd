@@ -44,7 +44,7 @@ func _ready():
 	yield(get_tree().create_timer(2), "timeout")
 	textbox_label.text = "Your data has been successfully processed."
 	yield(self, "z_press")
-	textbox_label.text = GLOBAL_VARS.player_name + ", You are now registered in the Elecree League for the year 100."
+	textbox_label.text = GLOBAL_VARS.player_name + ", You are now registered in the Elecree League for the year 6100."
 	yield(self, "z_press")
 	textbox_label.text = "From the Nioan Elecree Association, good luck!"
 	yield(self, "z_press")

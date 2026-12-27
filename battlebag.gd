@@ -131,7 +131,8 @@ func _process(delta: float):
 											var player_exp: int = Creatures.data[opponent.species]["basexp"] * opponent.level
 											player_creature.experience += player_exp
 											yield(get_parent().display_text([player_creature.get_name() + " gained " + str(player_exp) + " EXP!"]), "completed")
-											while player_creature.experience >= Creatures.exp_to_next_level(player.level):
+											while player_creature.experience >= Creatures.exp_to_next_level(player_creature.level):
+												print("EXP: " + str(player_creature.experience) + " NEXT: " + str(Creatures.exp_to_next_level(player_creature.level)))
 												player_creature.level_up()
 												yield(get_parent().display_text([player_creature.get_name() + "'s LV increased to " + str(player_creature.level) + "!"]), "completed")
 												if ![null, ""].has(Creatures.data[player_creature.species]["attacks"].duplicate().pop_at(player_creature.level - 1)):

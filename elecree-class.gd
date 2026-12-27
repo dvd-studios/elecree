@@ -90,8 +90,8 @@ func change_status(to: int, force: bool = false):
 	else:
 		var last_last_status: int = last_status
 		last_status = status
-		if last_status == StatusEffect.Limit:
-			last_status = StatusEffect.OK
+		#if last_status == StatusEffect.Limit:
+			#last_status = StatusEffect.OK
 		match to:
 			StatusEffect.OK:
 				var which: int = (StatusEffect.OK if (float(currenthp) / stathp >= .2) else StatusEffect.Limit)
@@ -145,6 +145,8 @@ func change_status(to: int, force: bool = false):
 					status = to
 					floatat *= 1.3
 					floatsp *= 1.3
+				elif status == StatusEffect.Defend:
+					status = to
 				else:
 					last_status = last_last_status
 

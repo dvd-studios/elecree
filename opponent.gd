@@ -56,7 +56,7 @@ func get_attack_scores() -> Array:
 		if stamina_80.has(attacks[i]):
 			attack_scores[i] += 8 if data.currentst >= 80 else -(90 - data.currentst) / 10
 		if stamina_90.has(attacks[i]):
-			attack_scores[i] += 9 if data.currentst >= 10 else -(100 - data.currentst) / 10
+			attack_scores[i] += 9 if data.currentst >= 90 else -(100 - data.currentst) / 10
 		if damaging_attacks.has(attacks[i]):
 			var player: Elecree = get_parent().get_node("PlayerElecree").data
 			if player.currenthp <= float(player.stathp) / 10:
@@ -120,6 +120,7 @@ func _process(delta: float):
 				player.experience += player_exp
 				yield(get_parent().display_text([player.get_name() + " gained " + str(player_exp) + " EXP!"]), "completed")
 				while player.experience >= Creatures.exp_to_next_level(player.level):
+					print("EXP: " + str(player.experience) + " NEXT: " + str(Creatures.exp_to_next_level(player.level)))
 					player.level_up()
 					yield(get_parent().display_text([player.get_name() + "'s LV increased to " + str(player.level) + "!"]), "completed")
 					if ![null, ""].has(Creatures.data[player.species]["attacks"].duplicate().pop_at(player.level - 1)):
@@ -127,8 +128,8 @@ func _process(delta: float):
 						player.attacks.push_back(Creatures.data[player.species]["attacks"].duplicate().pop_at(player.level - 1))
 		get_parent().creatures_that_will_gain_exp = []
 		if ElecreeStatic.get_alive_creatures(party) != 0:
-			yield(get_parent().display_text([data.get_name() + " was sent out!"]), "completed")
 			data = party[ElecreeStatic.select_next_alive_creature(party)]
+			yield(get_parent().display_text([data.get_name() + " was sent out!"]), "completed")
 			get_parent().creatures_that_will_gain_exp.push_back(get_parent().get_node("PlayerElecree").data)
 			if GIMMICKS.gate_number == 1:
 				GIMMICKS.alternator_targets[1] = data

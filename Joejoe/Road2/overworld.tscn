@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=2]
+[gd_scene load_steps=30 format=2]
 
 [ext_resource path="res://elecreetileset.tres" type="TileSet" id=1]
 [ext_resource path="res://OverSprites/sheet_ice.png" type="Texture" id=2]
@@ -145,10 +145,10 @@ tracks/0/keys = {
 [sub_resource type="RectangleShape2D" id=9]
 extents = Vector2( 8, 23.5 )
 
-[sub_resource type="Resource" id=12]
+[sub_resource type="Resource" id=16]
 script = ExtResource( 12 )
 a = 8
-b = 7
+b = 25
 
 [sub_resource type="RectangleShape2D" id=15]
 extents = Vector2( 35.5, 13 )
@@ -158,6 +158,11 @@ extents = Vector2( 9, 17 )
 
 [sub_resource type="RectangleShape2D" id=11]
 extents = Vector2( 8, 34 )
+
+[sub_resource type="Resource" id=17]
+script = ExtResource( 12 )
+a = 6
+b = 18
 
 [sub_resource type="Resource" id=14]
 script = ExtResource( 12 )
@@ -220,7 +225,7 @@ shape = SubResource( 9 )
 position = Vector2( 1234, 185 )
 script = ExtResource( 9 )
 flavor_text = "Kid Joey: Look at what I captured in a Capture Cube!"
-team = [ SubResource( 12 ) ]
+team = [ SubResource( 16 ) ]
 battler_name = "Kid Joey"
 prize_money = 5
 win_flag = "road2:battler:kid_joey"
@@ -286,7 +291,7 @@ text = "Road 2"
 position = Vector2( 388, -175 )
 script = ExtResource( 9 )
 flavor_text = "Kid Benny: Pyrirp is my favorite Elecree!"
-team = [ SubResource( 12 ), SubResource( 14 ) ]
+team = [ SubResource( 17 ), SubResource( 14 ) ]
 battler_name = "Kid Benny"
 prize_money = 7
 win_flag = "road2:battler:kid_benny"
