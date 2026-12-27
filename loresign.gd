@@ -20,7 +20,7 @@ func _process(delta):
 			if interactNumber == 0 && !global.cutscenePlaying:
 				global.cutscenePlaying = true
 				textbox.visible = true
-				textboxlabel.text = "In the year 22, we were at war. It was clear that we"
+				textboxlabel.text = "In the year 6028, we were at war. It was clear that we"
 				interactNumber += 1
 			elif interactNumber == 1:
 				print(global.cutscenePlaying)

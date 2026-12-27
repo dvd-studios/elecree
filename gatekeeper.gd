@@ -17,6 +17,7 @@ var post_battle_number: int
 func _ready():
 	if GLOBAL_VARS.get_flag(medallion_flag):
 		texts = post_medallion_flavor_text
+		max_interact = texts.size()
 	elif GLOBAL_VARS.get_flag(win_flag):
 		GLOBAL_VARS.cutscenePlaying = true
 		showing_post_battle_text = true

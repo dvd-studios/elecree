@@ -315,7 +315,7 @@ team = [ SubResource( 19 ), SubResource( 20 ) ]
 gimmick = 1
 medallion_flag = "medallion:arc_medallion"
 post_battle_flavor_text = [ "Voma: Aaaaand we have a winner!", "Voma: Give it up for {playername}, winner of the Arc Medallion!", "You got the Arc Medallion!" ]
-post_medallion_flavor_text = [ "Voma: So, you're wondering where to go next?", "Voma: Well, the closest Gate to here is in New Life City, run by my friend, Conifer.", "Voma: Buuuut, New Life is on the mainland, and the ferry that way's havin' issues right now.", "Voma: But hey, Joejoe's pretty big too, maybe you should explore it a bit more!" ]
+post_medallion_flavor_text = [ "Voma: So, you're wondering where to go next?", "Voma: Well, the closest Gate to here is in New Life City, run by my friend, Conifer.", "Voma: Buuuut, New Life is on the mainland, and the ferry that way?", "Voma: It's... not in the best situation right now", "Voma: But hey, Joejoe's pretty big too, maybe you should explore it a bit more!" ]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Gatekeeper"]
 
